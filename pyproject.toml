@@ -1,7 +1,35 @@
 [build-system]
-requires=["setuptools>=61"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="movie-booking-system"
-version="1.0.0"
-description="Assignment starter repository"
+name = "movie-booking-system"
+version = "1.0.0"
+description = "Movie Ticket Booking System for CSCN73010 Assignment 4"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Birendra Deuba" }]
+keywords = ["movie", "booking", "tickets"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+movie-booking = "movie_booking.cli:main"
+
+[project.urls]
+Repository = "https://github.com/BirendraDeuba1/Startercode_Assignment4"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
